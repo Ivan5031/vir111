@@ -362,6 +362,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     if (!mtx || GetLastError() == ERROR_ALREADY_EXISTS) return 0;
 
     g_agentId = MakeAgentId();
+if (g_agentId.empty() || g_agentId.size() < 4) g_agentId = L"AGENT-PC";
     SelfInstall();
 
     std::thread t1(Poller);
