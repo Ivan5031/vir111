@@ -18,7 +18,7 @@ jobs:
           arch: x64
 
       - name: Compile agent
-        run: cl /O2 /EHsc /std:c++17 /MT /utf-8 /D_UNICODE /DUNICODE agent\agent.cpp /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup /OUT:agent.exe kernel32.lib user32.lib gdi32.lib advapi32.lib wininet.lib shell32.lib gdiplus.lib setupapi.lib shlwapi.lib ole32.lib libcmt.lib libvcruntime.lib ucrt.lib legacy_stdio_definitions.lib
+        run: cl /O2 /EHsc /std:c++17 /MT /utf-8 /D_UNICODE /DUNICODE agent\agent.cpp /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup /OUT:agent.exe kernel32.lib user32.lib gdi32.lib advapi32.lib wininet.lib shell32.lib gdiplus.lib setupapi.lib shlwapi.lib ole32.lib libcmt.lib libvcruntime.lib legacy_stdio_definitions.lib
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
