@@ -19,7 +19,7 @@ jobs:
 
       - name: Compile agent
         run: |
-          cl /O2 /EHsc /std:c++17 /MT /utf-8 agent\agent.cpp /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMain /OUT:agent.exe kernel32.lib user32.lib advapi32.lib wininet.lib shell32.lib gdiplus.lib setupapi.lib shlwapi.lib ole32.lib
+          cl /O2 /EHsc /std:c++17 /MT /utf-8 agent\agent.cpp /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMain /OUT:agent.exe kernel32.lib user32.lib gdi32.lib advapi32.lib wininet.lib shell32.lib gdiplus.lib setupapi.lib shlwapi.lib ole32.lib libcmt.lib libvcruntime.lib
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
