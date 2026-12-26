@@ -1,0 +1,26 @@
+name: Build agent.exe
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile agent
+        run: |
+          cl /O2 /std:c++17 /MT /utf-8 agent\agent.cpp /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMain /OUT:agent.exe wininet.lib shell32.lib gdiplus.lib setupapi.lib shlwapi.lib
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-exe
+          path: agent.exe
